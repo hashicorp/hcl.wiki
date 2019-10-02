@@ -1,3 +1,9 @@
+----
+
+**NOTE:** This is a historical guide showing a plan for releasing HCL 2 and for it to coexist with HCL 1 in this repository. The content here is no longer maintained and is retained here only for historical reference. For the latest information on version selection, please see [the Version Selection guide](https://github.com/hashicorp/hcl/wiki/Version-Selection).
+
+----
+
 For some time, we have been first prototyping and then building out a new
 implementation of HCL in the temporary repository
 [hashicorp/hcl2](https://github.com/hashicorp/hcl2). We built out this new
