@@ -41,6 +41,9 @@ development of _HCL 1_ so that existing callers not yet using Go Modules are
 able to import it as before. However **we do intend to break this eventually**
 by moving HCL 2 development into the `master` branch.
 
+Refer to [the index of all HCL versions](https://pkg.go.dev/github.com/hashicorp/hcl?tab=versions)
+on the Go packages site for details on exact versions you can select.
+
 ----
 
 **We strongly recommend using either Go Modules or a legacy Go dependency vendoring tool to select and pin to the specific release of HCL 1 you need, rather than relying on the `master` branch.**
