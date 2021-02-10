@@ -1,9 +1,16 @@
 This respository is home two to major versions of HCL: the original
 implementation HCL 1, and the later reworking of it HCL 2.
 
-In order to minimize problems for dependent codebases that are not yet using
-Go Modules, for the moment our `master` branch refers to HCL 1, while HCL 2
-development is ongoing in the branch [`hcl2`](https://github.com/hashicorp/hcl/tree/hcl2).
+In order to minimize problems for dependent codebases that were not yet using
+Go Modules, we initially left the default branch referring to HCL 1 and kept
+HCL 2 development in the `hcl2` branch. However, with HCL 2 now being over
+a year old and with Go Modules being more widely deployed we have now switched
+so that the `main` branch is HCL 2, where most new development will occur,
+and HCL 1 maintenance will now take place in the `hcl1` branch.
+
+If you are using Go Modules then you don't generally need to worry about the
+branch names, because `go.mod` dependencies refer to specific tags or
+commits rather than to branches.
 
 We recommend that all new projects that are considering using HCL should use
 HCL 2. It has a more robust parser capable of producing better error messages,
@@ -32,38 +39,26 @@ Go Modules mode, you can safely depend on both major versions of HCL at the
 same time in your project, in case you wish to migrate from HCL 1 to HCL 2.
 
 If your project is _not_ using Go Modules mode, the Go toolchain will only be
-able to select the latest commit from the `master` branch, which is HCL 1
-currently. There is no way to automatically install HCL 2 in "`GOPATH` mode".
-
-Until Go Modules is no longer experimental and is enabled by default in the Go
-toolchain, we intend to leave the `master` branch pointed at the latest
-development of _HCL 1_ so that existing callers not yet using Go Modules are
-able to import it as before. However **we do intend to break this eventually**
-by moving HCL 2 development into the `master` branch.
+able to select the latest commit from the `main` branch, and therefore this
+codebase is no longer compatible with the legacy `GOPATH` mode. If you need
+to use HCL with a repository that cannot yet use Go Modules, you'll need to
+use a legacy Go dependency vendoring tool, such as `govendor` or `dep`,
+to copy the source code from one of the `v1.x.y` tags into your own
+repository, using the legacy Go 1.11 vendoring mechanism.
 
 Refer to [the index of all HCL versions](https://pkg.go.dev/github.com/hashicorp/hcl?tab=versions)
 on the Go packages site for details on exact versions you can select.
 
-----
-
-**We strongly recommend using either Go Modules or a legacy Go dependency vendoring tool to select and pin to the specific release of HCL 1 you need, rather than relying on the `master` branch.**
-
-If you use `GOPATH` mode to select the `master` branch directly, you will see a breaking change at some later point when the `master` branch switches to being HCL 2.
-
-----
-
 ## Contributing
 
-If you wish to contribute to HCL 2, please be sure to set the base branch of
-any PR you open to `hcl2` rather than `master` to ensure that the patch is
-presented against the correct base.
+If you wish to contribute to HCL 2, you should not need to do anything special
+when opening your pull request because the default branch, `main`, is the
+target for new HCL 2 development.
 
 HCL 1 is now in maintenence mode and we are unlikely to accept any new feature
 requests or implementations into that version. For compatibility reasons, we
 also don't intend to address any parser or decoder bugs that would change
 behavior for existing applications depending on HCL 1. Our sole focus for
-ongoing HCL 1 development will be severe bugs such as crashes.
-
-Once Go Modules is no longer experimental, we will consider moving HCL 2
-development into the `master` branch for a smoother contributor experience.
-Sorry for the inconvenience of this unusual configuration in the meantime.
+ongoing HCL 1 development will be severe bugs such as crashes. However,
+if you still want to contribute to HCL 1 with those caveats in mind, be
+sure to configure your pull request to target the `hcl1` branch.
